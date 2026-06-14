@@ -156,6 +156,13 @@ h1, h2, h3 {
   height: 26px;
   fill: currentColor;
 }
+/* Ícono de WhatsApp dentro de botones (hereda el color del texto) */
+.btn__wa {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
 
 /* ============================================================
    HEADER
@@ -164,9 +171,9 @@ h1, h2, h3 {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 11, 11, 0.82);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #ececec;
 }
 .header__inner {
   display: flex;
@@ -179,7 +186,7 @@ h1, h2, h3 {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--white);
+  color: var(--black);
   font-family: "Poppins", sans-serif;
   font-weight: 800;
   font-size: 1.25rem;
@@ -190,7 +197,7 @@ h1, h2, h3 {
   flex-shrink: 0;
 }
 .logo__text span {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 .nav {
   display: flex;
@@ -199,13 +206,13 @@ h1, h2, h3 {
 }
 .nav__link {
   text-decoration: none;
-  color: #d6d6d6;
+  color: #1a1a1a;
   font-weight: 600;
   font-size: 0.95rem;
   transition: color 0.2s ease;
 }
 .nav__link:hover {
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 
 /* ============================================================
@@ -219,12 +226,16 @@ h1, h2, h3 {
     var(--black);
 }
 .hero__inner {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  display: flex;
   align-items: center;
-  gap: 50px;
-  min-height: 88vh;
+  min-height: 90vh;
   padding: 60px 0;
+}
+.hero__text {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
 }
 .hero__badge {
   display: inline-flex;
@@ -282,16 +293,11 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
   color: var(--gold);
 }
 .stat__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
 }
 .stat__data {
   display: flex;
@@ -308,21 +314,29 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
-/* Imagen grande del hero (sin marco, estilo publicidad) */
+/* Imagen grande del hero a sangre completa, pegada al borde derecho */
 .hero__media {
-  position: relative;
-  height: 100%;
-  min-height: 420px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 1;
 }
 .hero__img {
   width: 100%;
   height: 100%;
-  max-height: 620px;
   object-fit: cover;
-  border-radius: 24px;
-  box-shadow: var(--shadow);
-  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  border-radius: 0;
+}
+/* Degradé que funde el borde izquierdo de la foto con el fondo negro */
+.hero__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, var(--black) 0%, rgba(11, 11, 11, 0.5) 22%, transparent 48%);
+  pointer-events: none;
 }
 
 /* ============================================================
@@ -330,50 +344,48 @@ h1, h2, h3 {
    ============================================================ */
 .benefits {
   background: var(--black-2);
-  padding: 90px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: 64px 0;
 }
 .benefits__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  gap: 40px;
 }
+/* Cada beneficio es una fila: ícono en círculo + texto al lado */
 .benefit {
-  background: linear-gradient(180deg, var(--surface), #131313);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 36px 30px;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.benefit:hover {
-  transform: translateY(-6px);
-  border-color: rgba(245, 197, 24, 0.4);
-  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
 }
 .benefit__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
-  background: rgba(245, 197, 24, 0.12);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   color: var(--gold);
-  margin-bottom: 22px;
+  flex-shrink: 0;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.benefit:hover .benefit__icon {
+  border-color: var(--gold);
+  transform: translateY(-3px);
 }
 .benefit__icon svg {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
 }
 .benefit h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .benefit p {
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 /* ============================================================
@@ -963,21 +975,28 @@ h1, h2, h3 {
     padding: 80px 0;
   }
   .hero__inner {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     text-align: center;
     min-height: auto;
-    gap: 40px;
-    padding: 50px 0 64px;
+    gap: 36px;
+    padding: 40px 0 56px;
+  }
+  /* La imagen vuelve a flujo normal y se apila arriba */
+  .hero__media {
+    position: static;
+    width: 100%;
+    order: 1;
+    height: 300px;
+  }
+  .hero__media::before {
+    background: linear-gradient(0deg, var(--black) 0%, transparent 60%);
+  }
+  .hero__img {
+    border-radius: var(--radius);
   }
   .hero__text {
     order: 2;
-  }
-  .hero__media {
-    order: 1;
-    min-height: 320px;
-  }
-  .hero__img {
-    max-height: 380px;
+    max-width: 100%;
   }
   .hero__subtitle,
   .hero__actions,
