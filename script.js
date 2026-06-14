@@ -163,13 +163,13 @@ sendBtn.addEventListener("click", function () {
 
   // --- Validación 1: tiene que haber elegido una hamburguesa ---
   if (!burger) {
-    showError("Elegí al menos una hamburguesa para continuar. 🍔");
+    showError("Elegí al menos una hamburguesa para continuar.");
     return;
   }
 
   // --- Validación 2: si es envío a domicilio, debe haber dirección ---
   if (delivery === "Envío a domicilio" && address === "") {
-    showError("Escribí tu dirección para el envío a domicilio. 🛵");
+    showError("Escribí tu dirección para el envío a domicilio.");
     addressInput.focus();
     return;
   }
@@ -198,52 +198,52 @@ sendBtn.addEventListener("click", function () {
    ------------------------------------------------------------ */
 function buildMessage(data) {
   const lines = [];
+  const divider = "————————————————";
 
-  lines.push("🍔 *NUEVO PEDIDO - BURGER HOUSE*");
-  lines.push("");
+  // Encabezado limpio (un solo ícono, opcional)
+  lines.push("*NUEVO PEDIDO · BURGER HOUSE*");
+  lines.push(divider);
 
   // Nombre del cliente (si lo cargó)
   if (data.name) {
-    lines.push("👤 *Cliente:* " + data.name);
+    lines.push("Cliente: " + data.name);
   }
 
   // Hamburguesa elegida
-  lines.push("🍔 *Hamburguesa:* " + data.burger);
+  lines.push("Hamburguesa: " + data.burger);
 
   // Extras (solo si eligió alguno)
   if (data.extras.length > 0) {
-    lines.push("➕ *Extras:* " + data.extras.join(", "));
+    lines.push("Extras: " + data.extras.join(", "));
   }
 
   // Aderezos (solo si eligió alguno)
   if (data.sauces.length > 0) {
-    lines.push("🥫 *Aderezos:* " + data.sauces.join(", "));
+    lines.push("Aderezos: " + data.sauces.join(", "));
   }
 
   // Medio de pago (si lo eligió)
   if (data.payment) {
-    lines.push("💳 *Pago:* " + data.payment);
+    lines.push("Pago: " + data.payment);
   }
 
   // Entrega
   if (data.delivery) {
-    lines.push("📦 *Entrega:* " + data.delivery);
+    lines.push("Entrega: " + data.delivery);
     // Dirección solo si corresponde
     if (data.delivery === "Envío a domicilio" && data.address) {
-      lines.push("📍 *Dirección:* " + data.address);
+      lines.push("Dirección: " + data.address);
     }
   }
 
   // Aclaraciones (si las escribió)
   if (data.notes) {
-    lines.push("📝 *Aclaraciones:* " + data.notes);
+    lines.push("Aclaraciones: " + data.notes);
   }
 
   // Total final del pedido
-  lines.push("");
-  lines.push("💰 *TOTAL: " + formatPrice(data.total) + "*");
-  lines.push("");
-  lines.push("¡Gracias! 🙌");
+  lines.push(divider);
+  lines.push("*TOTAL: " + formatPrice(data.total) + "*");
 
   return lines.join("\n");
 }
@@ -256,3 +256,43 @@ function showError(text) {
   // Llevamos la vista al mensaje para que el usuario lo vea
   errorEl.scrollIntoView({ behavior: "smooth", block: "center" });
 }
+
+/* ------------------------------------------------------------
+   4. Respaldo de imágenes
+   Si alguna foto externa no carga, mostramos una ilustración
+   de hamburguesa hecha en SVG (no depende de internet),
+   así nunca se ve una imagen rota.
+   ------------------------------------------------------------ */
+const FALLBACK_IMG =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">' +
+      '<rect width="120" height="80" fill="#211d18"/>' +
+      '<path d="M44 34c0-10 32-10 32 0z" fill="#ffce1f"/>' +
+      '<circle cx="54" cy="29" r="1.2" fill="#211d18"/>' +
+      '<circle cx="60" cy="27.6" r="1.2" fill="#211d18"/>' +
+      '<circle cx="66" cy="29" r="1.2" fill="#211d18"/>' +
+      '<rect x="44" y="36" width="32" height="5" rx="2.5" fill="#e63725"/>' +
+      '<path d="M44 43c0 9 32 9 32 0z" fill="#ffce1f"/>' +
+      '<text x="60" y="62" font-family="Arial, sans-serif" font-size="6" ' +
+      'fill="#9a958c" text-anchor="middle">Burger House</text>' +
+    "</svg>"
+  );
+
+// Reemplaza una imagen por el respaldo (evitando bucles)
+function applyImageFallback(img) {
+  if (img.dataset.fallback) return; // ya tiene respaldo
+  img.dataset.fallback = "1";
+  img.src = FALLBACK_IMG;
+}
+
+document.querySelectorAll("img").forEach(function (img) {
+  // Si falla la carga, usamos el respaldo
+  img.addEventListener("error", function () {
+    applyImageFallback(img);
+  });
+  // Si la imagen ya terminó de cargar rota antes de este script, también
+  if (img.complete && img.naturalWidth === 0) {
+    applyImageFallback(img);
+  }
+});

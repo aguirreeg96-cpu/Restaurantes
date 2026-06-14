@@ -179,7 +179,9 @@ img {
   font-size: 1.25rem;
 }
 .logo__icon {
-  font-size: 1.6rem;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 }
 .logo__text span {
   color: var(--yellow-dark);
@@ -229,7 +231,8 @@ img {
   gap: 40px;
 }
 .hero__badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   background: rgba(255, 206, 31, 0.15);
   color: var(--yellow);
   font-size: 0.85rem;
@@ -237,6 +240,16 @@ img {
   padding: 7px 16px;
   border-radius: 999px;
   margin-bottom: 22px;
+}
+/* Puntito verde "en vivo" antes del texto */
+.hero__badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ddc84;
+  margin-right: 8px;
+  box-shadow: 0 0 0 3px rgba(61, 220, 132, 0.25);
 }
 .hero__title {
   font-size: 3.2rem;
@@ -330,10 +343,21 @@ img {
 .benefit {
   text-align: center;
 }
+/* Ícono en círculo negro con el SVG en amarillo */
 .benefit__icon {
-  font-size: 2rem;
-  display: block;
-  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--yellow);
+  margin-bottom: 12px;
+}
+.benefit__icon svg {
+  width: 26px;
+  height: 26px;
 }
 .benefit h3 {
   font-size: 1.15rem;
@@ -831,6 +855,9 @@ img {
   color: #c9c5be;
   font-size: 0.95rem;
   margin-bottom: 6px;
+}
+.footer__info strong {
+  color: var(--white);
 }
 .footer__copy {
   text-align: center;

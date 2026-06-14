@@ -14,7 +14,20 @@
   <header class="header">
     <div class="container header__inner">
       <a href="#inicio" class="logo">
-        <span class="logo__icon">🍔</span>
+        <!-- Logo propio hecho en SVG (no depende de internet) -->
+        <svg class="logo__icon" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#16130f" />
+          <!-- pan superior -->
+          <path d="M10 22c0-9 28-9 28 0z" fill="#ffce1f" />
+          <!-- semillas de sésamo -->
+          <circle cx="18" cy="17.6" r="1" fill="#16130f" />
+          <circle cx="24" cy="16" r="1" fill="#16130f" />
+          <circle cx="30" cy="17.6" r="1" fill="#16130f" />
+          <!-- medallón -->
+          <rect x="10" y="23.5" width="28" height="4.6" rx="2.3" fill="#e63725" />
+          <!-- pan inferior -->
+          <path d="M10 30c0 8 28 8 28 0z" fill="#ffce1f" />
+        </svg>
         <span class="logo__text">Burger <span>House</span></span>
       </a>
       <nav class="nav">
@@ -30,7 +43,7 @@
     <div class="container hero__inner">
       <!-- Columna de texto -->
       <div class="hero__text">
-        <span class="hero__badge">🔥 Abierto ahora · Envíos en la zona</span>
+        <span class="hero__badge">Abierto ahora · Envíos en la zona</span>
         <h1 class="hero__title">Las mejores<br><span>hamburguesas</span><br>de la ciudad</h1>
         <p class="hero__subtitle">Armá tu pedido en segundos y lo recibimos directo por WhatsApp. Rápido, simple y delicioso.</p>
         <div class="hero__actions">
@@ -61,17 +74,33 @@
   <section class="benefits">
     <div class="container benefits__grid">
       <div class="benefit">
-        <span class="benefit__icon">🥬</span>
+        <span class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6" />
+          </svg>
+        </span>
         <h3>Ingredientes frescos</h3>
         <p>Pan artesanal, carne de primera y vegetales del día.</p>
       </div>
       <div class="benefit">
-        <span class="benefit__icon">⚡</span>
+        <span class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </span>
         <h3>Pedidos rápidos</h3>
         <p>Armás tu pedido y nos llega al instante por WhatsApp.</p>
       </div>
       <div class="benefit">
-        <span class="benefit__icon">🛵</span>
+        <span class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" />
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+        </span>
         <h3>Envíos en la zona</h3>
         <p>Llevamos tu pedido caliente hasta la puerta de tu casa.</p>
       </div>
@@ -81,7 +110,7 @@
   <!-- ====================== PROMOS DESTACADAS ====================== -->
   <section id="promos" class="promos">
     <div class="container">
-      <span class="eyebrow">🔥 Ofertas</span>
+      <span class="eyebrow">Ofertas</span>
       <h2 class="section-title">Promos destacadas</h2>
       <p class="section-subtitle">Combos pensados para compartir o llenarte solo.</p>
 
@@ -134,7 +163,7 @@
 
       <!-- ---------- 1. Menú de hamburguesas (selección de la principal) ---------- -->
       <section id="menu" class="step-block">
-        <span class="eyebrow">🍔 Paso 1</span>
+        <span class="eyebrow">Paso 1</span>
         <h2 class="section-title">Elegí tu hamburguesa</h2>
         <p class="section-subtitle">Tocá "Elegir" en la que más te tiente.</p>
 
@@ -234,7 +263,7 @@
           <label class="menu-card">
             <input type="radio" name="burger" value="BBQ Burger" data-price="5500" />
             <span class="menu-card__media">
-              <img src="https://images.unsplash.com/photo-1594212699903-ec8a3ec50607?auto=format&fit=crop&w=600&q=80" alt="BBQ Burger" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80" alt="BBQ Burger" loading="lazy" />
               <span class="menu-card__flag menu-card__flag--new">Nueva</span>
             </span>
             <span class="menu-card__body">
@@ -321,19 +350,19 @@
         <div class="options options--chips" id="payments">
           <label class="chip chip--radio">
             <input type="radio" name="payment" value="Efectivo" />
-            <span>💵 Efectivo</span>
+            <span>Efectivo</span>
           </label>
           <label class="chip chip--radio">
             <input type="radio" name="payment" value="Transferencia" />
-            <span>🏦 Transferencia</span>
+            <span>Transferencia</span>
           </label>
           <label class="chip chip--radio">
             <input type="radio" name="payment" value="Mercado Pago" />
-            <span>💳 Mercado Pago</span>
+            <span>Mercado Pago</span>
           </label>
           <label class="chip chip--radio">
             <input type="radio" name="payment" value="Tarjeta al retirar" />
-            <span>💳 Tarjeta al retirar</span>
+            <span>Tarjeta al retirar</span>
           </label>
         </div>
       </section>
@@ -345,14 +374,12 @@
           <label class="option option--wide">
             <input type="radio" name="delivery" value="Retiro por local" />
             <span class="option__content">
-              <span class="option__emoji">🏪</span>
               <span class="option__name">Retiro por local</span>
             </span>
           </label>
           <label class="option option--wide">
             <input type="radio" name="delivery" value="Envío a domicilio" />
             <span class="option__content">
-              <span class="option__emoji">🛵</span>
               <span class="option__name">Envío a domicilio</span>
               <span class="option__note">+$1.500</span>
             </span>
@@ -381,7 +408,7 @@
 
       <!-- ---------- Resumen del pedido (se actualiza solo con JS) ---------- -->
       <section class="summary" id="summary">
-        <h3 class="summary__title">🧾 Resumen del pedido</h3>
+        <h3 class="summary__title">Resumen del pedido</h3>
         <ul class="summary__list" id="summaryList">
           <!-- Las líneas se generan dinámicamente desde script.js -->
         </ul>
@@ -409,13 +436,13 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <p class="footer__logo">🍔 Burger House</p>
+        <p class="footer__logo">Burger House</p>
         <p class="footer__text">Las mejores hamburguesas de la zona, a un mensaje de distancia.</p>
       </div>
       <div class="footer__info">
-        <p>📍 Av. Siempreviva 742</p>
-        <p>🕐 Mar a Dom · 19:00 a 00:00</p>
-        <p>📱 +54 9 11 1234-5678</p>
+        <p><strong>Dirección:</strong> Av. Siempreviva 742</p>
+        <p><strong>Horario:</strong> Mar a Dom · 19 a 00 hs</p>
+        <p><strong>WhatsApp:</strong> +54 9 11 1234-5678</p>
       </div>
     </div>
     <p class="footer__copy">Demo de pedidos por WhatsApp · Hecho para negocios locales.</p>
