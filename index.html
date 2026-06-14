@@ -41,40 +41,45 @@
       <section class="card">
         <h3 class="card__title"><span class="step">1</span> Elegí tu hamburguesa</h3>
         <div class="options options--grid" id="burgers">
-          <!-- Cada opción es una tarjeta clickeable. data-price es opcional/decorativo -->
+          <!-- Cada opción es una tarjeta clickeable. data-price guarda el precio en pesos -->
           <label class="option">
-            <input type="radio" name="burger" value="Clásica" />
+            <input type="radio" name="burger" value="Clásica" data-price="3500" />
             <span class="option__content">
               <span class="option__emoji">🍔</span>
               <span class="option__name">Clásica</span>
+              <span class="option__price">$3.500</span>
             </span>
           </label>
           <label class="option">
-            <input type="radio" name="burger" value="Doble cheddar" />
+            <input type="radio" name="burger" value="Doble cheddar" data-price="4800" />
             <span class="option__content">
               <span class="option__emoji">🧀</span>
               <span class="option__name">Doble cheddar</span>
+              <span class="option__price">$4.800</span>
             </span>
           </label>
           <label class="option">
-            <input type="radio" name="burger" value="Bacon burger" />
+            <input type="radio" name="burger" value="Bacon burger" data-price="5200" />
             <span class="option__content">
               <span class="option__emoji">🥓</span>
               <span class="option__name">Bacon burger</span>
+              <span class="option__price">$5.200</span>
             </span>
           </label>
           <label class="option">
-            <input type="radio" name="burger" value="Crispy chicken" />
+            <input type="radio" name="burger" value="Crispy chicken" data-price="4500" />
             <span class="option__content">
               <span class="option__emoji">🍗</span>
               <span class="option__name">Crispy chicken</span>
+              <span class="option__price">$4.500</span>
             </span>
           </label>
           <label class="option">
-            <input type="radio" name="burger" value="Veggie burger" />
+            <input type="radio" name="burger" value="Veggie burger" data-price="4200" />
             <span class="option__content">
               <span class="option__emoji">🥬</span>
               <span class="option__name">Veggie burger</span>
+              <span class="option__price">$4.200</span>
             </span>
           </label>
         </div>
@@ -84,29 +89,30 @@
       <section class="card">
         <h3 class="card__title"><span class="step">2</span> Extras <small>(opcional)</small></h3>
         <div class="options options--chips" id="extras">
+          <!-- data-price guarda el precio de cada extra -->
           <label class="chip">
-            <input type="checkbox" name="extra" value="Cheddar extra" />
-            <span>Cheddar extra</span>
+            <input type="checkbox" name="extra" value="Cheddar extra" data-price="700" />
+            <span>Cheddar extra <b>+$700</b></span>
           </label>
           <label class="chip">
-            <input type="checkbox" name="extra" value="Panceta" />
-            <span>Panceta</span>
+            <input type="checkbox" name="extra" value="Panceta" data-price="900" />
+            <span>Panceta <b>+$900</b></span>
           </label>
           <label class="chip">
-            <input type="checkbox" name="extra" value="Huevo" />
-            <span>Huevo</span>
+            <input type="checkbox" name="extra" value="Huevo" data-price="600" />
+            <span>Huevo <b>+$600</b></span>
           </label>
           <label class="chip">
-            <input type="checkbox" name="extra" value="Cebolla caramelizada" />
-            <span>Cebolla caramelizada</span>
+            <input type="checkbox" name="extra" value="Cebolla caramelizada" data-price="500" />
+            <span>Cebolla caramelizada <b>+$500</b></span>
           </label>
           <label class="chip">
-            <input type="checkbox" name="extra" value="Papas fritas" />
-            <span>Papas fritas</span>
+            <input type="checkbox" name="extra" value="Papas fritas" data-price="1800" />
+            <span>Papas fritas <b>+$1.800</b></span>
           </label>
           <label class="chip">
-            <input type="checkbox" name="extra" value="Medallón extra" />
-            <span>Medallón extra</span>
+            <input type="checkbox" name="extra" value="Medallón extra" data-price="1500" />
+            <span>Medallón extra <b>+$1.500</b></span>
           </label>
         </div>
       </section>
@@ -202,6 +208,18 @@
         <div class="field">
           <label for="notes">Aclaraciones <small>(opcional)</small></label>
           <textarea id="notes" rows="3" placeholder="Ej: sin cebolla, bien cocida, tocar timbre..."></textarea>
+        </div>
+      </section>
+
+      <!-- ---------- Resumen del pedido (se actualiza solo con JS) ---------- -->
+      <section class="summary" id="summary">
+        <h3 class="summary__title">Resumen del pedido</h3>
+        <ul class="summary__list" id="summaryList">
+          <!-- Las líneas se generan dinámicamente desde script.js -->
+        </ul>
+        <div class="summary__total">
+          <span>Total estimado</span>
+          <span class="summary__amount" id="totalAmount">$0</span>
         </div>
       </section>
 

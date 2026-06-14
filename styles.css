@@ -293,6 +293,12 @@ body {
   font-weight: 600;
   font-size: 0.95rem;
 }
+/* Precio dentro de la tarjeta de hamburguesa */
+.option__price {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--yellow-dark);
+}
 .option--wide .option__content {
   flex-direction: row;
   justify-content: center;
@@ -329,6 +335,14 @@ body {
   font-size: 0.92rem;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   user-select: none;
+}
+/* Precio del extra dentro del chip */
+.chip span b {
+  color: var(--yellow-dark);
+  font-weight: 800;
+}
+.chip input:checked + span b {
+  color: var(--black);
 }
 .chip:hover span {
   border-color: var(--yellow);
@@ -377,6 +391,63 @@ body {
 /* Campo de dirección oculto por defecto */
 .field--hidden {
   display: none;
+}
+
+/* ---------- Resumen del pedido ---------- */
+.summary {
+  background: var(--white);
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+.summary__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.summary__list {
+  list-style: none;
+  margin-bottom: 16px;
+}
+.summary__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 0.95rem;
+  border-bottom: 1px dashed var(--gray-border);
+}
+.summary__list li span:last-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Texto cuando todavía no se eligió nada */
+.summary__list li.summary__empty {
+  justify-content: center;
+  color: var(--gray);
+  border-bottom: none;
+  padding: 4px 0;
+}
+/* Fila de total destacada en grande */
+.summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+}
+.summary__total > span:first-child {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.summary__amount {
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--black);
+  background: var(--yellow);
+  padding: 4px 16px;
+  border-radius: var(--radius-sm);
 }
 
 /* ---------- Mensaje de error ---------- */

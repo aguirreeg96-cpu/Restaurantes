@@ -6,6 +6,9 @@
 // Número de WhatsApp de prueba (formato internacional, solo dígitos)
 const WHATSAPP_NUMBER = "5491112345678";
 
+// Costo fijo del envío a domicilio
+const DELIVERY_COST = 1500;
+
 // ---------- Referencias a elementos del DOM ----------
 const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
 const addressField = document.getElementById("addressField");
@@ -14,6 +17,13 @@ const nameInput = document.getElementById("name");
 const notesInput = document.getElementById("notes");
 const sendBtn = document.getElementById("sendBtn");
 const errorEl = document.getElementById("error");
+const summaryList = document.getElementById("summaryList");
+const totalAmount = document.getElementById("totalAmount");
+
+// Formatea un número como precio en pesos (ej: 4800 -> "$4.800")
+function formatPrice(value) {
+  return "$" + value.toLocaleString("es-AR");
+}
 
 /* ------------------------------------------------------------
    1. Mostrar/ocultar el campo de dirección según la entrega
@@ -28,6 +38,19 @@ deliveryRadios.forEach(function (radio) {
     }
   });
 });
+
+/* ------------------------------------------------------------
+   Recalcular el resumen cada vez que cambia una opción
+   ------------------------------------------------------------ */
+const allInputs = document.querySelectorAll(
+  'input[name="burger"], input[name="extra"], input[name="delivery"]'
+);
+allInputs.forEach(function (input) {
+  input.addEventListener("change", updateSummary);
+});
+
+// Mostramos el resumen inicial al cargar la página
+updateSummary();
 
 /* ------------------------------------------------------------
    Helpers para leer las selecciones
@@ -45,6 +68,81 @@ function getCheckedValues(name) {
   return Array.from(checked).map(function (el) {
     return el.value;
   });
+}
+
+// Devuelve un array de objetos { value, price } de los items marcados/elegidos
+function getCheckedItems(name) {
+  const checked = document.querySelectorAll('input[name="' + name + '"]:checked');
+  return Array.from(checked).map(function (el) {
+    return { value: el.value, price: Number(el.dataset.price || 0) };
+  });
+}
+
+/* ------------------------------------------------------------
+   Calcular el total del pedido
+   ------------------------------------------------------------ */
+function calcTotal() {
+  let total = 0;
+
+  // Precio de la hamburguesa elegida
+  const burger = document.querySelector('input[name="burger"]:checked');
+  if (burger) total += Number(burger.dataset.price || 0);
+
+  // Precio de cada extra seleccionado
+  getCheckedItems("extra").forEach(function (item) {
+    total += item.price;
+  });
+
+  // Costo de envío si corresponde
+  if (getRadioValue("delivery") === "Envío a domicilio") {
+    total += DELIVERY_COST;
+  }
+
+  return total;
+}
+
+/* ------------------------------------------------------------
+   Actualizar el resumen visible y el total en grande
+   ------------------------------------------------------------ */
+function updateSummary() {
+  summaryList.innerHTML = ""; // limpiamos el resumen anterior
+
+  const burger = document.querySelector('input[name="burger"]:checked');
+  const extras = getCheckedItems("extra");
+  const isDelivery = getRadioValue("delivery") === "Envío a domicilio";
+
+  // Si no eligió nada todavía, mostramos un texto guía
+  if (!burger && extras.length === 0 && !isDelivery) {
+    addSummaryLine("Todavía no elegiste nada", "", true);
+  } else {
+    // Hamburguesa
+    if (burger) {
+      addSummaryLine(burger.value, formatPrice(Number(burger.dataset.price || 0)));
+    }
+    // Extras
+    extras.forEach(function (item) {
+      addSummaryLine(item.value, formatPrice(item.price));
+    });
+    // Envío
+    if (isDelivery) {
+      addSummaryLine("Envío a domicilio", formatPrice(DELIVERY_COST));
+    }
+  }
+
+  // Total en grande
+  totalAmount.textContent = formatPrice(calcTotal());
+}
+
+// Agrega una línea al resumen (concepto + precio)
+function addSummaryLine(label, price, isEmpty) {
+  const li = document.createElement("li");
+  if (isEmpty) {
+    li.className = "summary__empty";
+    li.textContent = label;
+  } else {
+    li.innerHTML = "<span>" + label + "</span><span>" + price + "</span>";
+  }
+  summaryList.appendChild(li);
 }
 
 /* ------------------------------------------------------------
@@ -86,6 +184,7 @@ sendBtn.addEventListener("click", function () {
     delivery: delivery,
     address: address,
     notes: notes,
+    total: calcTotal(), // total final calculado
   });
 
   // --- Abrimos WhatsApp con el mensaje codificado ---
@@ -140,6 +239,9 @@ function buildMessage(data) {
     lines.push("📝 *Aclaraciones:* " + data.notes);
   }
 
+  // Total final del pedido
+  lines.push("");
+  lines.push("💰 *TOTAL: " + formatPrice(data.total) + "*");
   lines.push("");
   lines.push("¡Gracias! 🙌");
 
