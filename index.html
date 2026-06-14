@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <!-- Viewport para que sea responsive en celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Burger House · Pedí tu hamburguesa</title>
+  <title>Burger House · Las mejores hamburguesas de la zona</title>
   <meta name="description" content="Burger House - Pedí tu hamburguesa favorita en segundos y enviá tu pedido por WhatsApp." />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -17,69 +17,236 @@
         <span class="logo__icon">🍔</span>
         <span class="logo__text">Burger <span>House</span></span>
       </a>
-      <a href="#pedido" class="btn btn--small">Armar pedido</a>
+      <nav class="nav">
+        <a href="#menu" class="nav__link">Menú</a>
+        <a href="#promos" class="nav__link">Promos</a>
+        <a href="#pedido" class="btn btn--small">Pedir ahora</a>
+      </nav>
     </div>
   </header>
 
   <!-- ====================== INICIO / HERO ====================== -->
   <section id="inicio" class="hero">
     <div class="container hero__inner">
-      <span class="hero__badge">🔥 Abierto ahora</span>
-      <h1 class="hero__title">Pedí tu hamburguesa<br><span>favorita en segundos</span></h1>
-      <p class="hero__subtitle">Armá tu pedido y lo recibimos directo por WhatsApp. Rápido, simple y sin vueltas.</p>
-      <a href="#pedido" class="btn btn--big">Armar pedido</a>
+      <!-- Columna de texto -->
+      <div class="hero__text">
+        <span class="hero__badge">🔥 Abierto ahora · Envíos en la zona</span>
+        <h1 class="hero__title">Las mejores<br><span>hamburguesas</span><br>de la ciudad</h1>
+        <p class="hero__subtitle">Armá tu pedido en segundos y lo recibimos directo por WhatsApp. Rápido, simple y delicioso.</p>
+        <div class="hero__actions">
+          <a href="#pedido" class="btn btn--big">Armar mi pedido</a>
+          <a href="#menu" class="btn btn--ghost">Ver el menú</a>
+        </div>
+        <!-- Pequeñas métricas para dar confianza -->
+        <div class="hero__stats">
+          <div class="stat"><strong>+5.000</strong><span>pedidos</span></div>
+          <div class="stat"><strong>4.9★</strong><span>valoración</span></div>
+          <div class="stat"><strong>25 min</strong><span>promedio</span></div>
+        </div>
+      </div>
+      <!-- Columna de imagen grande -->
+      <div class="hero__media">
+        <img
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+          alt="Hamburguesa con cheddar y panceta"
+          class="hero__img"
+          loading="eager"
+        />
+        <div class="hero__price-tag">Desde<br><strong>$3.500</strong></div>
+      </div>
     </div>
   </section>
 
-  <!-- ====================== ARMAR PEDIDO ====================== -->
+  <!-- ====================== POR QUÉ ELEGIRNOS ====================== -->
+  <section class="benefits">
+    <div class="container benefits__grid">
+      <div class="benefit">
+        <span class="benefit__icon">🥬</span>
+        <h3>Ingredientes frescos</h3>
+        <p>Pan artesanal, carne de primera y vegetales del día.</p>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon">⚡</span>
+        <h3>Pedidos rápidos</h3>
+        <p>Armás tu pedido y nos llega al instante por WhatsApp.</p>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon">🛵</span>
+        <h3>Envíos en la zona</h3>
+        <p>Llevamos tu pedido caliente hasta la puerta de tu casa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== PROMOS DESTACADAS ====================== -->
+  <section id="promos" class="promos">
+    <div class="container">
+      <span class="eyebrow">🔥 Ofertas</span>
+      <h2 class="section-title">Promos destacadas</h2>
+      <p class="section-subtitle">Combos pensados para compartir o llenarte solo.</p>
+
+      <div class="promos__grid">
+        <!-- Combo 1 -->
+        <article class="promo">
+          <div class="promo__media">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="Combo clásico con papas" loading="lazy" />
+            <span class="promo__tag">-20%</span>
+          </div>
+          <div class="promo__body">
+            <h3>Combo Clásico</h3>
+            <p>Hamburguesa clásica + papas + gaseosa.</p>
+            <div class="promo__price"><span class="promo__old">$7.000</span><span class="promo__new">$5.600</span></div>
+          </div>
+        </article>
+
+        <!-- Combo 2 -->
+        <article class="promo">
+          <div class="promo__media">
+            <img src="https://images.unsplash.com/photo-1610440042657-612c34d95e9f?auto=format&fit=crop&w=700&q=80" alt="Combo doble cheddar" loading="lazy" />
+            <span class="promo__tag promo__tag--hot">Top</span>
+          </div>
+          <div class="promo__body">
+            <h3>Doble Cheddar Combo</h3>
+            <p>Doble cheddar + papas con cheddar + gaseosa.</p>
+            <div class="promo__price"><span class="promo__old">$9.500</span><span class="promo__new">$7.900</span></div>
+          </div>
+        </article>
+
+        <!-- Combo 3 -->
+        <article class="promo">
+          <div class="promo__media">
+            <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?auto=format&fit=crop&w=700&q=80" alt="Combo para compartir" loading="lazy" />
+            <span class="promo__tag">2x1</span>
+          </div>
+          <div class="promo__body">
+            <h3>Combo Compartir</h3>
+            <p>2 Bacon burgers + papas grandes + 2 gaseosas.</p>
+            <div class="promo__price"><span class="promo__old">$15.000</span><span class="promo__new">$11.900</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== MENÚ / ARMAR PEDIDO ====================== -->
   <main id="pedido" class="builder">
     <div class="container">
-      <h2 class="section-title">Armá tu pedido</h2>
-      <p class="section-subtitle">Elegí tu hamburguesa y personalizala a tu gusto.</p>
 
-      <!-- ---------- 1. Hamburguesa (selección única) ---------- -->
-      <section class="card">
-        <h3 class="card__title"><span class="step">1</span> Elegí tu hamburguesa</h3>
-        <div class="options options--grid" id="burgers">
-          <!-- Cada opción es una tarjeta clickeable. data-price guarda el precio en pesos -->
-          <label class="option">
+      <!-- ---------- 1. Menú de hamburguesas (selección de la principal) ---------- -->
+      <section id="menu" class="step-block">
+        <span class="eyebrow">🍔 Paso 1</span>
+        <h2 class="section-title">Elegí tu hamburguesa</h2>
+        <p class="section-subtitle">Tocá "Elegir" en la que más te tiente.</p>
+
+        <div class="menu-grid" id="burgers">
+          <!-- Cada tarjeta es un label con un radio oculto. data-price = precio -->
+          <label class="menu-card">
             <input type="radio" name="burger" value="Clásica" data-price="3500" />
-            <span class="option__content">
-              <span class="option__emoji">🍔</span>
-              <span class="option__name">Clásica</span>
-              <span class="option__price">$3.500</span>
+            <span class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Hamburguesa Clásica" loading="lazy" />
+            </span>
+            <span class="menu-card__body">
+              <span class="menu-card__head">
+                <span class="menu-card__name">Clásica</span>
+                <span class="menu-card__price">$3.500</span>
+              </span>
+              <span class="menu-card__desc">Medallón de carne, lechuga, tomate y queso.</span>
+              <span class="menu-card__btn">
+                <span class="btn-default">Elegir</span>
+                <span class="btn-selected">✓ Elegida</span>
+              </span>
             </span>
           </label>
-          <label class="option">
+
+          <label class="menu-card">
             <input type="radio" name="burger" value="Doble cheddar" data-price="4800" />
-            <span class="option__content">
-              <span class="option__emoji">🧀</span>
-              <span class="option__name">Doble cheddar</span>
-              <span class="option__price">$4.800</span>
+            <span class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=600&q=80" alt="Doble Cheddar" loading="lazy" />
+              <span class="menu-card__flag">Más pedida</span>
+            </span>
+            <span class="menu-card__body">
+              <span class="menu-card__head">
+                <span class="menu-card__name">Doble cheddar</span>
+                <span class="menu-card__price">$4.800</span>
+              </span>
+              <span class="menu-card__desc">Doble carne, doble cheddar fundido y cebolla.</span>
+              <span class="menu-card__btn">
+                <span class="btn-default">Elegir</span>
+                <span class="btn-selected">✓ Elegida</span>
+              </span>
             </span>
           </label>
-          <label class="option">
+
+          <label class="menu-card">
             <input type="radio" name="burger" value="Bacon burger" data-price="5200" />
-            <span class="option__content">
-              <span class="option__emoji">🥓</span>
-              <span class="option__name">Bacon burger</span>
-              <span class="option__price">$5.200</span>
+            <span class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80" alt="Bacon Burger" loading="lazy" />
+            </span>
+            <span class="menu-card__body">
+              <span class="menu-card__head">
+                <span class="menu-card__name">Bacon burger</span>
+                <span class="menu-card__price">$5.200</span>
+              </span>
+              <span class="menu-card__desc">Carne, panceta crocante, cheddar y salsa BBQ.</span>
+              <span class="menu-card__btn">
+                <span class="btn-default">Elegir</span>
+                <span class="btn-selected">✓ Elegida</span>
+              </span>
             </span>
           </label>
-          <label class="option">
+
+          <label class="menu-card">
             <input type="radio" name="burger" value="Crispy chicken" data-price="4500" />
-            <span class="option__content">
-              <span class="option__emoji">🍗</span>
-              <span class="option__name">Crispy chicken</span>
-              <span class="option__price">$4.500</span>
+            <span class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=80" alt="Crispy Chicken" loading="lazy" />
+            </span>
+            <span class="menu-card__body">
+              <span class="menu-card__head">
+                <span class="menu-card__name">Crispy chicken</span>
+                <span class="menu-card__price">$4.500</span>
+              </span>
+              <span class="menu-card__desc">Pollo crocante, lechuga y mayonesa especial.</span>
+              <span class="menu-card__btn">
+                <span class="btn-default">Elegir</span>
+                <span class="btn-selected">✓ Elegida</span>
+              </span>
             </span>
           </label>
-          <label class="option">
+
+          <label class="menu-card">
             <input type="radio" name="burger" value="Veggie burger" data-price="4200" />
-            <span class="option__content">
-              <span class="option__emoji">🥬</span>
-              <span class="option__name">Veggie burger</span>
-              <span class="option__price">$4.200</span>
+            <span class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=600&q=80" alt="Veggie Burger" loading="lazy" />
+            </span>
+            <span class="menu-card__body">
+              <span class="menu-card__head">
+                <span class="menu-card__name">Veggie burger</span>
+                <span class="menu-card__price">$4.200</span>
+              </span>
+              <span class="menu-card__desc">Medallón de garbanzos, palta y vegetales.</span>
+              <span class="menu-card__btn">
+                <span class="btn-default">Elegir</span>
+                <span class="btn-selected">✓ Elegida</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="menu-card">
+            <input type="radio" name="burger" value="BBQ Burger" data-price="5500" />
+            <span class="menu-card__media">
+              <img src="https://images.unsplash.com/photo-1594212699903-ec8a3ec50607?auto=format&fit=crop&w=600&q=80" alt="BBQ Burger" loading="lazy" />
+              <span class="menu-card__flag menu-card__flag--new">Nueva</span>
+            </span>
+            <span class="menu-card__body">
+              <span class="menu-card__head">
+                <span class="menu-card__name">BBQ Burger</span>
+                <span class="menu-card__price">$5.500</span>
+              </span>
+              <span class="menu-card__desc">Doble carne, cheddar, panceta y aros de cebolla.</span>
+              <span class="menu-card__btn">
+                <span class="btn-default">Elegir</span>
+                <span class="btn-selected">✓ Elegida</span>
+              </span>
             </span>
           </label>
         </div>
@@ -187,6 +354,7 @@
             <span class="option__content">
               <span class="option__emoji">🛵</span>
               <span class="option__name">Envío a domicilio</span>
+              <span class="option__note">+$1.500</span>
             </span>
           </label>
         </div>
@@ -213,7 +381,7 @@
 
       <!-- ---------- Resumen del pedido (se actualiza solo con JS) ---------- -->
       <section class="summary" id="summary">
-        <h3 class="summary__title">Resumen del pedido</h3>
+        <h3 class="summary__title">🧾 Resumen del pedido</h3>
         <ul class="summary__list" id="summaryList">
           <!-- Las líneas se generan dinámicamente desde script.js -->
         </ul>
@@ -240,9 +408,17 @@
   <!-- ====================== FOOTER ====================== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__brand">🍔 Burger House</p>
-      <p class="footer__text">Demo de pedidos por WhatsApp · Hecho para negocios locales.</p>
+      <div class="footer__brand">
+        <p class="footer__logo">🍔 Burger House</p>
+        <p class="footer__text">Las mejores hamburguesas de la zona, a un mensaje de distancia.</p>
+      </div>
+      <div class="footer__info">
+        <p>📍 Av. Siempreviva 742</p>
+        <p>🕐 Mar a Dom · 19:00 a 00:00</p>
+        <p>📱 +54 9 11 1234-5678</p>
+      </div>
     </div>
+    <p class="footer__copy">Demo de pedidos por WhatsApp · Hecho para negocios locales.</p>
   </footer>
 
   <script src="script.js"></script>
