@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <!-- Viewport para que sea responsive en celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Burger House · Las mejores hamburguesas de la zona</title>
-  <meta name="description" content="Burger House - Pedí tu hamburguesa favorita en segundos y enviá tu pedido por WhatsApp." />
+  <title>Burger House · Hamburguesas premium</title>
+  <meta name="description" content="Burger House - Armá tu pedido en segundos y recibilo directamente por WhatsApp." />
+
+  <!-- Tipografía moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,25 +20,22 @@
   <header class="header">
     <div class="container header__inner">
       <a href="#inicio" class="logo">
-        <!-- Logo propio hecho en SVG (no depende de internet) -->
+        <!-- Logo propio en SVG (no depende de internet) -->
         <svg class="logo__icon" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="23" fill="#16130f" />
-          <!-- pan superior -->
-          <path d="M10 22c0-9 28-9 28 0z" fill="#ffce1f" />
-          <!-- semillas de sésamo -->
-          <circle cx="18" cy="17.6" r="1" fill="#16130f" />
-          <circle cx="24" cy="16" r="1" fill="#16130f" />
-          <circle cx="30" cy="17.6" r="1" fill="#16130f" />
-          <!-- medallón -->
-          <rect x="10" y="23.5" width="28" height="4.6" rx="2.3" fill="#e63725" />
-          <!-- pan inferior -->
-          <path d="M10 30c0 8 28 8 28 0z" fill="#ffce1f" />
+          <circle cx="24" cy="24" r="23" fill="#0B0B0B" stroke="#F5C518" stroke-width="1.5" />
+          <path d="M10 22c0-9 28-9 28 0z" fill="#F5C518" />
+          <circle cx="18" cy="17.6" r="1" fill="#0B0B0B" />
+          <circle cx="24" cy="16" r="1" fill="#0B0B0B" />
+          <circle cx="30" cy="17.6" r="1" fill="#0B0B0B" />
+          <rect x="10" y="23.5" width="28" height="4.6" rx="2.3" fill="#fff" />
+          <path d="M10 30c0 8 28 8 28 0z" fill="#F5C518" />
         </svg>
         <span class="logo__text">Burger <span>House</span></span>
       </a>
       <nav class="nav">
         <a href="#menu" class="nav__link">Menú</a>
         <a href="#promos" class="nav__link">Promos</a>
+        <a href="#como" class="nav__link">Cómo funciona</a>
         <a href="#pedido" class="btn btn--small">Pedir ahora</a>
       </nav>
     </div>
@@ -42,83 +45,113 @@
   <section id="inicio" class="hero">
     <div class="container hero__inner">
       <!-- Columna de texto -->
-      <div class="hero__text">
+      <div class="hero__text reveal">
         <span class="hero__badge">Abierto ahora · Envíos en la zona</span>
         <h1 class="hero__title">Las mejores<br><span>hamburguesas</span><br>de la ciudad</h1>
-        <p class="hero__subtitle">Armá tu pedido en segundos y lo recibimos directo por WhatsApp. Rápido, simple y delicioso.</p>
+        <p class="hero__subtitle">Armá tu pedido en segundos y recibilo directamente por WhatsApp.</p>
         <div class="hero__actions">
           <a href="#pedido" class="btn btn--big">Armar mi pedido</a>
-          <a href="#menu" class="btn btn--ghost">Ver el menú</a>
+          <a href="#menu" class="btn btn--ghost">Ver menú</a>
         </div>
-        <!-- Pequeñas métricas para dar confianza -->
+
+        <!-- Estadísticas con íconos minimalistas (sin emojis) -->
         <div class="hero__stats">
-          <div class="stat"><strong>+5.000</strong><span>pedidos</span></div>
-          <div class="stat"><strong>4.9★</strong><span>valoración</span></div>
-          <div class="stat"><strong>25 min</strong><span>promedio</span></div>
+          <div class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </span>
+            <div class="stat__data"><strong>+5000</strong><span>pedidos</span></div>
+          </div>
+          <div class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </span>
+            <div class="stat__data"><strong>4.9</strong><span>valoración</span></div>
+          </div>
+          <div class="stat">
+            <span class="stat__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </span>
+            <div class="stat__data"><strong>25 min</strong><span>promedio</span></div>
+          </div>
         </div>
       </div>
-      <!-- Columna de imagen grande -->
-      <div class="hero__media">
+
+      <!-- Columna de imagen grande (sin marco circular) -->
+      <div class="hero__media reveal">
         <img
-          src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=720&h=720&q=80"
-          alt="Hamburguesa con cheddar y panceta"
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&h=1100&q=85"
+          alt="Hamburguesa premium con cheddar y panceta"
           class="hero__img"
           loading="eager"
         />
-        <div class="hero__price-tag">Desde<br><strong>$3.500</strong></div>
       </div>
     </div>
   </section>
 
-  <!-- ====================== POR QUÉ ELEGIRNOS ====================== -->
+  <!-- ====================== BENEFICIOS ====================== -->
   <section class="benefits">
-    <div class="container benefits__grid">
-      <div class="benefit">
-        <span class="benefit__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
-            <path d="M2 21c0-3 1.85-5.36 5.08-6" />
-          </svg>
-        </span>
-        <h3>Ingredientes frescos</h3>
-        <p>Pan artesanal, carne de primera y vegetales del día.</p>
-      </div>
-      <div class="benefit">
-        <span class="benefit__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-          </svg>
-        </span>
-        <h3>Pedidos rápidos</h3>
-        <p>Armás tu pedido y nos llega al instante por WhatsApp.</p>
-      </div>
-      <div class="benefit">
-        <span class="benefit__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="1" y="3" width="15" height="13" />
-            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-            <circle cx="5.5" cy="18.5" r="2.5" />
-            <circle cx="18.5" cy="18.5" r="2.5" />
-          </svg>
-        </span>
-        <h3>Envíos en la zona</h3>
-        <p>Llevamos tu pedido caliente hasta la puerta de tu casa.</p>
+    <div class="container">
+      <div class="benefits__grid">
+        <article class="benefit reveal">
+          <span class="benefit__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6" />
+            </svg>
+          </span>
+          <h3>Ingredientes frescos</h3>
+          <p>Pan artesanal, carne de primera calidad y vegetales del día.</p>
+        </article>
+
+        <article class="benefit reveal">
+          <span class="benefit__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </span>
+          <h3>Preparación rápida</h3>
+          <p>Cocina ágil para que tu pedido salga caliente y sin demoras.</p>
+        </article>
+
+        <article class="benefit reveal">
+          <span class="benefit__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+          </span>
+          <h3>Envíos en la zona</h3>
+          <p>Llevamos tu pedido hasta la puerta de tu casa, calentito.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ====================== PROMOS DESTACADAS ====================== -->
-  <section id="promos" class="promos">
+  <section id="promos" class="promos section">
     <div class="container">
-      <span class="eyebrow">Ofertas</span>
-      <h2 class="section-title">Promos destacadas</h2>
-      <p class="section-subtitle">Combos pensados para compartir o llenarte solo.</p>
+      <div class="section-head reveal">
+        <span class="eyebrow">Ofertas</span>
+        <h2 class="section-title">Promos destacadas</h2>
+        <p class="section-subtitle">Combos pensados para compartir o disfrutar solo.</p>
+      </div>
 
       <div class="promos__grid">
-        <!-- Combo 1 -->
-        <article class="promo">
+        <article class="promo reveal">
           <div class="promo__media">
-            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&h=440&q=80" alt="Combo clásico con papas" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&h=440&q=80" alt="Combo Clásico con papas" loading="lazy" />
             <span class="promo__tag">-20%</span>
           </div>
           <div class="promo__body">
@@ -128,10 +161,9 @@
           </div>
         </article>
 
-        <!-- Combo 2 -->
-        <article class="promo">
+        <article class="promo reveal">
           <div class="promo__media">
-            <img src="https://images.unsplash.com/photo-1610440042657-612c34d95e9f?auto=format&fit=crop&w=700&h=440&q=80" alt="Combo doble cheddar" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1610440042657-612c34d95e9f?auto=format&fit=crop&w=700&h=440&q=80" alt="Combo Doble Cheddar" loading="lazy" />
             <span class="promo__tag promo__tag--hot">Top</span>
           </div>
           <div class="promo__body">
@@ -141,8 +173,7 @@
           </div>
         </article>
 
-        <!-- Combo 3 -->
-        <article class="promo">
+        <article class="promo reveal">
           <div class="promo__media">
             <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?auto=format&fit=crop&w=700&h=440&q=80" alt="Combo para compartir" loading="lazy" />
             <span class="promo__tag">2x1</span>
@@ -158,24 +189,26 @@
   </section>
 
   <!-- ====================== CÓMO FUNCIONA ====================== -->
-  <section class="howto">
+  <section id="como" class="howto section">
     <div class="container">
-      <span class="eyebrow">Simple y rápido</span>
-      <h2 class="section-title">Cómo funciona</h2>
-      <p class="section-subtitle">Tu pedido listo en tres pasos.</p>
+      <div class="section-head reveal">
+        <span class="eyebrow">Simple y rápido</span>
+        <h2 class="section-title">Cómo funciona</h2>
+        <p class="section-subtitle">Tu pedido listo en tres pasos.</p>
+      </div>
 
       <div class="howto__grid">
-        <div class="howto__step">
+        <div class="howto__step reveal">
           <span class="howto__num">1</span>
           <h3>Elegís tu hamburguesa</h3>
           <p>Mirá el menú y seleccioná tu favorita.</p>
         </div>
-        <div class="howto__step">
+        <div class="howto__step reveal">
           <span class="howto__num">2</span>
           <h3>Armás tu pedido</h3>
           <p>Sumá extras, aderezos y el medio de pago.</p>
         </div>
-        <div class="howto__step">
+        <div class="howto__step reveal">
           <span class="howto__num">3</span>
           <h3>Lo enviás por WhatsApp</h3>
           <p>Tocás un botón y nos llega al instante.</p>
@@ -185,18 +218,20 @@
   </section>
 
   <!-- ====================== MENÚ / ARMAR PEDIDO ====================== -->
-  <main id="pedido" class="builder">
+  <main id="pedido" class="builder section">
     <div class="container">
 
       <!-- ---------- 1. Menú de hamburguesas (selección de la principal) ---------- -->
       <section id="menu" class="step-block">
-        <span class="eyebrow">Paso 1</span>
-        <h2 class="section-title">Elegí tu hamburguesa</h2>
-        <p class="section-subtitle">Tocá "Elegir" en la que más te tiente.</p>
+        <div class="section-head reveal">
+          <span class="eyebrow">Paso 1</span>
+          <h2 class="section-title">Elegí tu hamburguesa</h2>
+          <p class="section-subtitle">Tocá "Elegir" en la que más te tiente.</p>
+        </div>
 
         <div class="menu-grid" id="burgers">
           <!-- Cada tarjeta es un label con un radio oculto. data-price = precio -->
-          <label class="menu-card">
+          <label class="menu-card reveal">
             <input type="radio" name="burger" value="Clásica" data-price="3500" />
             <span class="menu-card__media">
               <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=640&h=480&q=80" alt="Hamburguesa Clásica" loading="lazy" />
@@ -209,12 +244,12 @@
               <span class="menu-card__desc">Medallón de carne, lechuga, tomate y queso.</span>
               <span class="menu-card__btn">
                 <span class="btn-default">Elegir</span>
-                <span class="btn-selected">✓ Elegida</span>
+                <span class="btn-selected">Elegida</span>
               </span>
             </span>
           </label>
 
-          <label class="menu-card">
+          <label class="menu-card reveal">
             <input type="radio" name="burger" value="Doble cheddar" data-price="4800" />
             <span class="menu-card__media">
               <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=640&h=480&q=80" alt="Doble Cheddar" loading="lazy" />
@@ -228,12 +263,12 @@
               <span class="menu-card__desc">Doble carne, doble cheddar fundido y cebolla.</span>
               <span class="menu-card__btn">
                 <span class="btn-default">Elegir</span>
-                <span class="btn-selected">✓ Elegida</span>
+                <span class="btn-selected">Elegida</span>
               </span>
             </span>
           </label>
 
-          <label class="menu-card">
+          <label class="menu-card reveal">
             <input type="radio" name="burger" value="Bacon burger" data-price="5200" />
             <span class="menu-card__media">
               <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=640&h=480&q=80" alt="Bacon Burger" loading="lazy" />
@@ -246,12 +281,12 @@
               <span class="menu-card__desc">Carne, panceta crocante, cheddar y salsa BBQ.</span>
               <span class="menu-card__btn">
                 <span class="btn-default">Elegir</span>
-                <span class="btn-selected">✓ Elegida</span>
+                <span class="btn-selected">Elegida</span>
               </span>
             </span>
           </label>
 
-          <label class="menu-card">
+          <label class="menu-card reveal">
             <input type="radio" name="burger" value="Crispy chicken" data-price="4500" />
             <span class="menu-card__media">
               <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=640&h=480&q=80" alt="Crispy Chicken" loading="lazy" />
@@ -264,12 +299,12 @@
               <span class="menu-card__desc">Pollo crocante, lechuga y mayonesa especial.</span>
               <span class="menu-card__btn">
                 <span class="btn-default">Elegir</span>
-                <span class="btn-selected">✓ Elegida</span>
+                <span class="btn-selected">Elegida</span>
               </span>
             </span>
           </label>
 
-          <label class="menu-card">
+          <label class="menu-card reveal">
             <input type="radio" name="burger" value="Veggie burger" data-price="4200" />
             <span class="menu-card__media">
               <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=640&h=480&q=80" alt="Veggie Burger" loading="lazy" />
@@ -282,12 +317,12 @@
               <span class="menu-card__desc">Medallón de garbanzos, palta y vegetales.</span>
               <span class="menu-card__btn">
                 <span class="btn-default">Elegir</span>
-                <span class="btn-selected">✓ Elegida</span>
+                <span class="btn-selected">Elegida</span>
               </span>
             </span>
           </label>
 
-          <label class="menu-card">
+          <label class="menu-card reveal">
             <input type="radio" name="burger" value="BBQ Burger" data-price="5500" />
             <span class="menu-card__media">
               <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=640&h=480&q=80" alt="BBQ Burger" loading="lazy" />
@@ -301,7 +336,7 @@
               <span class="menu-card__desc">Doble carne, cheddar, panceta y aros de cebolla.</span>
               <span class="menu-card__btn">
                 <span class="btn-default">Elegir</span>
-                <span class="btn-selected">✓ Elegida</span>
+                <span class="btn-selected">Elegida</span>
               </span>
             </span>
           </label>
@@ -309,7 +344,7 @@
       </section>
 
       <!-- ---------- 2. Extras (selección múltiple) ---------- -->
-      <section class="card">
+      <section class="card reveal">
         <h3 class="card__title"><span class="step">2</span> Extras <small>(opcional)</small></h3>
         <div class="options options--chips" id="extras">
           <!-- data-price guarda el precio de cada extra -->
@@ -341,7 +376,7 @@
       </section>
 
       <!-- ---------- 3. Aderezos (selección múltiple) ---------- -->
-      <section class="card">
+      <section class="card reveal">
         <h3 class="card__title"><span class="step">3</span> Aderezos <small>(opcional)</small></h3>
         <div class="options options--chips" id="sauces">
           <label class="chip">
@@ -372,7 +407,7 @@
       </section>
 
       <!-- ---------- 4. Medio de pago (selección única) ---------- -->
-      <section class="card">
+      <section class="card reveal">
         <h3 class="card__title"><span class="step">4</span> Medio de pago</h3>
         <div class="options options--chips" id="payments">
           <label class="chip chip--radio">
@@ -395,7 +430,7 @@
       </section>
 
       <!-- ---------- 5. Entrega (selección única) ---------- -->
-      <section class="card">
+      <section class="card reveal">
         <h3 class="card__title"><span class="step">5</span> Entrega</h3>
         <div class="options options--two" id="delivery">
           <label class="option option--wide">
@@ -421,7 +456,7 @@
       </section>
 
       <!-- ---------- 6. Datos del cliente ---------- -->
-      <section class="card">
+      <section class="card reveal">
         <h3 class="card__title"><span class="step">6</span> Tus datos</h3>
         <div class="field">
           <label for="name">Nombre</label>
@@ -434,7 +469,7 @@
       </section>
 
       <!-- ---------- Resumen del pedido (se actualiza solo con JS) ---------- -->
-      <section class="summary" id="summary">
+      <section class="summary reveal" id="summary">
         <h3 class="summary__title">Resumen del pedido</h3>
         <ul class="summary__list" id="summaryList">
           <!-- Las líneas se generan dinámicamente desde script.js -->

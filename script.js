@@ -297,3 +297,41 @@ document.querySelectorAll("img").forEach(function (img) {
     applyImageFallback(img);
   }
 });
+
+/* ------------------------------------------------------------
+   5. Animación de aparición al hacer scroll
+   Agrega la clase .is-visible a los elementos .reveal cuando
+   entran en pantalla. Es solo visual, no toca la lógica.
+   ------------------------------------------------------------ */
+(function setupReveal() {
+  const revealEls = document.querySelectorAll(".reveal");
+
+  // Si el navegador no soporta IntersectionObserver, mostramos todo
+  if (!("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target); // se anima una sola vez
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  revealEls.forEach(function (el, index) {
+    // Pequeño retardo escalonado entre elementos vecinos para un efecto elegante
+    const parent = el.parentElement;
+    const siblings = parent ? parent.querySelectorAll(":scope > .reveal") : [el];
+    const position = Array.prototype.indexOf.call(siblings, el);
+    el.style.transitionDelay = (Math.max(position, 0) % 6) * 0.08 + "s";
+    observer.observe(el);
+  });
+})();
