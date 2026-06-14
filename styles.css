@@ -1,0 +1,442 @@
+/* ============================================================
+   Burger House · Estilos
+   Paleta: amarillo (principal), negro, blanco y gris (detalles)
+   ============================================================ */
+
+/* ---------- Variables de color y estilo ---------- */
+:root {
+  --yellow: #ffd23f;        /* amarillo principal */
+  --yellow-dark: #f5b800;   /* amarillo para hover */
+  --black: #1a1a1a;         /* negro suave */
+  --white: #ffffff;
+  --gray: #6b7280;          /* gris para textos secundarios */
+  --gray-light: #f4f4f5;    /* fondo gris muy suave */
+  --gray-border: #e4e4e7;   /* bordes */
+  --whatsapp: #25d366;      /* verde WhatsApp */
+  --whatsapp-dark: #1da851;
+  --radius: 16px;           /* bordes redondeados */
+  --radius-sm: 10px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Reset básico ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.5;
+}
+
+/* Contenedor central reutilizable */
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Botón principal amarillo */
+.btn--big {
+  background: var(--yellow);
+  color: var(--black);
+  font-size: 1.15rem;
+  padding: 16px 40px;
+  box-shadow: 0 8px 20px rgba(255, 210, 63, 0.45);
+}
+.btn--big:hover {
+  background: var(--yellow-dark);
+}
+
+/* Botón pequeño del header */
+.btn--small {
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 0.9rem;
+  padding: 9px 18px;
+}
+.btn--small:hover {
+  background: #000;
+}
+
+/* Botón WhatsApp grande */
+.btn--whatsapp {
+  width: 100%;
+  background: var(--whatsapp);
+  color: var(--white);
+  font-size: 1.2rem;
+  padding: 18px 24px;
+  margin-top: 10px;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+}
+.btn--whatsapp:hover {
+  background: var(--whatsapp-dark);
+}
+.wa-icon {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gray-border);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.logo__icon {
+  font-size: 1.5rem;
+}
+.logo__text span {
+  color: var(--yellow-dark);
+}
+
+/* ============================================================
+   HERO / INICIO
+   ============================================================ */
+.hero {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 70px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+/* Brillo amarillo decorativo de fondo */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(255, 210, 63, 0.25), transparent 70%);
+  pointer-events: none;
+}
+.hero__inner {
+  position: relative;
+}
+.hero__badge {
+  display: inline-block;
+  background: rgba(255, 210, 63, 0.15);
+  color: var(--yellow);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+.hero__title {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.hero__title span {
+  color: var(--yellow);
+}
+.hero__subtitle {
+  color: #c7c7c7;
+  font-size: 1.05rem;
+  max-width: 460px;
+  margin: 18px auto 32px;
+}
+
+/* ============================================================
+   BUILDER / ARMAR PEDIDO
+   ============================================================ */
+.builder {
+  padding: 50px 0 70px;
+  background: var(--gray-light);
+}
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+.section-subtitle {
+  text-align: center;
+  color: var(--gray);
+  margin: 8px 0 30px;
+}
+
+/* Tarjetas de cada paso */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.card__title small {
+  color: var(--gray);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+/* Número del paso en círculo amarillo */
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ---------- Layouts de opciones ---------- */
+.options--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.options--two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.options--chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Opción tipo tarjeta (hamburguesa / entrega) ---------- */
+.option {
+  position: relative;
+  cursor: pointer;
+}
+.option input {
+  position: absolute;
+  opacity: 0;          /* ocultamos el input nativo */
+  pointer-events: none;
+}
+.option__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 18px 10px;
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  height: 100%;
+}
+.option__emoji {
+  font-size: 1.8rem;
+}
+.option__name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.option--wide .option__content {
+  flex-direction: row;
+  justify-content: center;
+  padding: 16px;
+}
+.option--wide .option__emoji {
+  font-size: 1.4rem;
+}
+/* Estado seleccionado */
+.option input:checked + .option__content {
+  border-color: var(--yellow-dark);
+  background: rgba(255, 210, 63, 0.12);
+}
+.option:hover .option__content {
+  border-color: var(--yellow);
+}
+
+/* ---------- Chips (extras / aderezos / pago) ---------- */
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.chip span {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 2px solid var(--gray-border);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+.chip:hover span {
+  border-color: var(--yellow);
+}
+/* Estado seleccionado */
+.chip input:checked + span {
+  background: var(--yellow);
+  border-color: var(--yellow-dark);
+  color: var(--black);
+}
+
+/* ---------- Campos de texto ---------- */
+.field {
+  margin-top: 14px;
+}
+.field:first-child {
+  margin-top: 0;
+}
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 7px;
+}
+.field label small {
+  color: var(--gray);
+  font-weight: 500;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--white);
+  transition: border-color 0.15s ease;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--yellow-dark);
+}
+/* Campo de dirección oculto por defecto */
+.field--hidden {
+  display: none;
+}
+
+/* ---------- Mensaje de error ---------- */
+.error {
+  color: #dc2626;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 14px;
+  min-height: 1.2em;
+}
+
+.builder__hint {
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.88rem;
+  margin-top: 12px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 34px 0;
+}
+.footer__brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+.footer__text {
+  color: #9a9a9a;
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   RESPONSIVE · ajustes para celular
+   ============================================================ */
+@media (max-width: 600px) {
+  .hero {
+    padding: 54px 0 60px;
+  }
+  .hero__title {
+    font-size: 1.9rem;
+  }
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .options--grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  .card {
+    padding: 18px;
+  }
+  .btn--big {
+    width: 100%;
+  }
+}
