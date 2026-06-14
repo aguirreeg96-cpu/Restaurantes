@@ -451,6 +451,70 @@ img {
 }
 
 /* ============================================================
+   CÓMO FUNCIONA
+   ============================================================ */
+.howto {
+  padding: 64px 0 70px;
+  text-align: center;
+  background: var(--black);
+  color: var(--white);
+}
+.howto .section-subtitle {
+  color: #a9a59e;
+}
+.howto__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  position: relative;
+  margin-top: 14px;
+}
+/* Línea que conecta los pasos en escritorio */
+.howto__grid::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 206, 31, 0.5) 0 10px,
+    transparent 10px 20px
+  );
+}
+.howto__step {
+  position: relative;
+  padding: 0 10px;
+}
+.howto__num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--black);
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  box-shadow: 0 0 0 6px var(--black);
+}
+.howto__step h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.howto__step p {
+  color: #a9a59e;
+  font-size: 0.95rem;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+/* ============================================================
    BUILDER / ARMAR PEDIDO
    ============================================================ */
 .builder {
@@ -922,6 +986,14 @@ img {
   .promos__grid,
   .menu-grid {
     grid-template-columns: 1fr;
+  }
+  .howto__grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  /* En celular ocultamos la línea conectora */
+  .howto__grid::before {
+    display: none;
   }
   .section-title {
     font-size: 1.6rem;

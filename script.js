@@ -3,8 +3,9 @@
    Genera el mensaje dinámicamente y lo envía por WhatsApp.
    ============================================================ */
 
-// Número de WhatsApp de prueba (formato internacional, solo dígitos)
-const WHATSAPP_NUMBER = "5491112345678";
+// Número de WhatsApp del local (formato internacional Argentina, solo dígitos)
+// Genera enlaces del tipo: https://wa.me/5491123681155?text=...
+const WHATSAPP_NUMBER = "5491123681155";
 
 // Costo fijo del envío a domicilio
 const DELIVERY_COST = 1500;
